@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Nice Math — Khashayar Kai Neshat</title>
+  <title>Mathematical Gallery — Khashayar Kai Neshat</title>
 
   <style>
     body {
@@ -16,24 +15,28 @@
       color: #255213;
     }
 
+    /* Page header */
     .page-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 30px;
+      margin-bottom: 40px;
     }
 
     h1 {
       margin: 0;
-      font-family: Georgia, serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 40px;
+      color: #255213;
     }
 
+    /* Back to Home link */
     .back-link {
       color: #440A73;
       font-size: 18px;
       font-weight: bold;
       text-decoration: none;
+      transition: color 0.3s ease;
     }
 
     .back-link:hover {
@@ -41,12 +44,52 @@
       text-decoration: underline;
     }
 
+    /* Diagram container */
     .diagram-container {
       width: 100%;
       text-align: center;
       overflow: auto;
     }
 
+    /* Figure number */
+    .figure-number {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: #255213;
+      margin-top: 25px;
+      margin-bottom: 12px;
+    }
+
+    /* Diagram title */
+    .diagram-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: normal;
+      color: #440A73;
+      text-align: center;
+      letter-spacing: 1px;
+      line-height: 1.4;
+      margin: 0 0 35px;
+    }
+
+    /* Decorative line below the title */
+    .diagram-title::after {
+      content: "";
+      display: block;
+      width: 160px;
+      height: 2px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #440A73,
+        transparent
+      );
+      margin: 16px auto 0;
+    }
+
+    /* Diagram image */
     .diagram {
       display: block;
       width: 100%;
@@ -55,12 +98,50 @@
       margin: 0 auto;
       border-radius: 0;
     }
+
+    /* Responsive design for smaller screens */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      .page-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .back-link {
+        font-size: 16px;
+      }
+
+      .figure-number {
+        font-size: 13px;
+        letter-spacing: 3px;
+        margin-top: 15px;
+      }
+
+      .diagram-title {
+        font-size: 24px;
+        margin-bottom: 25px;
+      }
+
+      .diagram-title::after {
+        width: 120px;
+      }
+    }
   </style>
 </head>
 
 <body>
+
   <header class="page-header">
-    <h1>Wellcome to my Gallery</h1>
+    <h1>My Mathematical Gallery</h1>
 
     <a class="back-link" href="index.html">
       ← Back to Home
@@ -68,11 +149,22 @@
   </header>
 
   <main class="diagram-container">
+
+    <div class="figure-number">
+      FIGURE 01
+    </div>
+
+    <h2 class="diagram-title">
+      The Landscape of Topological Properties
+    </h2>
+
     <img
       class="diagram"
       src="images/diagram-11.svg"
-      alt="Diagram of relationships among topological properties"
+      alt="Diagram illustrating relationships and implications among topological properties"
     >
+
   </main>
+
 </body>
 </html>
