@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Mathematical Gallery — Khashayar Kai Neshat</title>
 
   <style>
+
+    /* ==================================================
+       GENERAL PAGE STYLING
+       ================================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 30px;
-      box-sizing: border-box;
       font-family: Arial, sans-serif;
       background-color: #9FDEE3;
       color: #255213;
     }
 
-    /* Page header */
+
+    /* ==================================================
+       PAGE HEADER
+       ================================================== */
+
     .page-header {
       display: flex;
       justify-content: space-between;
@@ -30,7 +44,11 @@
       color: #255213;
     }
 
-    /* Back to Home link */
+
+    /* ==================================================
+       BACK TO HOME LINK
+       ================================================== */
+
     .back-link {
       color: #440A73;
       font-size: 18px;
@@ -44,14 +62,29 @@
       text-decoration: underline;
     }
 
-    /* Diagram container */
+
+    /* ==================================================
+       MATHEMATICAL GALLERY
+       ================================================== */
+
     .diagram-container {
       width: 100%;
       text-align: center;
-      overflow: auto;
+      padding-bottom: 60px;
     }
 
-    /* Figure number */
+    .gallery-figure {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+
+    /* ==================================================
+       FIGURE NUMBER
+       ================================================== */
+
     .figure-number {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 15px;
@@ -62,7 +95,11 @@
       margin-bottom: 12px;
     }
 
-    /* Diagram title */
+
+    /* ==================================================
+       DIAGRAM TITLE
+       ================================================== */
+
     .diagram-title {
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(24px, 3vw, 38px);
@@ -74,22 +111,30 @@
       margin: 0 0 35px;
     }
 
-    /* Decorative line below the title */
+
+    /* Decorative line below each title */
+
     .diagram-title::after {
       content: "";
       display: block;
       width: 160px;
       height: 2px;
+
       background: linear-gradient(
         to right,
         transparent,
         #440A73,
         transparent
       );
+
       margin: 16px auto 0;
     }
 
-    /* Diagram image */
+
+    /* ==================================================
+       DIAGRAM IMAGES
+       ================================================== */
+
     .diagram {
       display: block;
       width: 100%;
@@ -99,8 +144,53 @@
       border-radius: 0;
     }
 
-    /* Responsive design for smaller screens */
+
+    /* Clickable diagrams */
+
+    .diagram-link {
+      display: block;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      text-decoration: none;
+      cursor: zoom-in;
+    }
+
+    .diagram-link:focus-visible {
+      outline: 2px solid #440A73;
+      outline-offset: 8px;
+      border-radius: 8px;
+    }
+
+
+    /* ==================================================
+       DECORATIVE SEPARATOR BETWEEN FIGURES
+       ================================================== */
+
+    .figure-separator {
+      width: 75%;
+      max-width: 1000px;
+      height: 2px;
+      border: none;
+      margin: 90px auto 65px;
+
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(68, 10, 115, 0.20),
+        rgba(68, 10, 115, 0.65),
+        rgba(68, 10, 115, 0.20),
+        transparent
+      );
+    }
+
+
+    /* ==================================================
+       RESPONSIVE DESIGN
+       ================================================== */
+
     @media (max-width: 768px) {
+
       body {
         padding: 15px;
       }
@@ -124,6 +214,7 @@
         font-size: 13px;
         letter-spacing: 3px;
         margin-top: 15px;
+        margin-bottom: 10px;
       }
 
       .diagram-title {
@@ -133,38 +224,170 @@
 
       .diagram-title::after {
         width: 120px;
+        margin-top: 14px;
       }
+
+      .figure-separator {
+        width: 90%;
+        margin: 55px auto 40px;
+      }
+
+      .diagram-container {
+        padding-bottom: 30px;
+      }
+
     }
+
+
+    /* ==================================================
+       SMALL MOBILE DEVICES
+       ================================================== */
+
+    @media (max-width: 480px) {
+
+      body {
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .figure-number {
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+
+      .diagram-title {
+        font-size: 22px;
+        letter-spacing: 0.5px;
+        line-height: 1.4;
+      }
+
+      .diagram-title::after {
+        width: 100px;
+      }
+
+      .figure-separator {
+        margin: 45px auto 35px;
+      }
+
+    }
+
   </style>
+
 </head>
+
 
 <body>
 
+  <!-- ==================================================
+       PAGE HEADER
+       ================================================== -->
+
   <header class="page-header">
+
     <h1>My Mathematical Gallery</h1>
 
     <a class="back-link" href="index.html">
       ← Back to Home
     </a>
+
   </header>
+
+
+  <!-- ==================================================
+       MATHEMATICAL GALLERY
+       ================================================== -->
 
   <main class="diagram-container">
 
-    <div class="figure-number">
-      FIGURE 01
-    </div>
 
-    <h2 class="diagram-title">
-      The Landscape of Topological Properties
-    </h2>
+    <!-- ================================================
+         FIGURE 01
+         THE LANDSCAPE OF METRIZABILITY AND COUNTABILITY
+         ================================================ -->
 
-    <img
-      class="diagram"
-      src="images/diagram-11.svg"
-      alt="Diagram illustrating relationships and implications among topological properties"
-    >
+    <section class="gallery-figure" id="figure-01">
+
+      <div class="figure-number">
+        FIGURE 01
+      </div>
+
+      <h2 class="diagram-title">
+        The Landscape of Metrizability and Countability
+      </h2>
+
+      <a
+        class="diagram-link"
+        href="images/diagram-11.svg"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Open Figure 01 in full resolution"
+      >
+
+        <img
+          class="diagram"
+          src="images/diagram-11.svg"
+          alt="Diagram illustrating relationships and equivalences
+               among metrizability, countability axioms, separation
+               axioms, compactness, local compactness, separability
+               and the Lindelöf property."
+        >
+
+      </a>
+
+    </section>
+
+
+    <!-- ================================================
+         DECORATIVE SEPARATOR
+         ================================================ -->
+
+    <hr class="figure-separator">
+
+
+    <!-- ================================================
+         FIGURE 02
+         THE LANDSCAPE OF COMPACTNESS
+         ================================================ -->
+
+    <section class="gallery-figure" id="figure-02">
+
+      <div class="figure-number">
+        FIGURE 02
+      </div>
+
+      <h2 class="diagram-title">
+        The Landscape of Compactness
+      </h2>
+
+      <a
+        class="diagram-link"
+        href="images/diagram-12.svg"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Open Figure 02 in full resolution"
+      >
+
+        <img
+          class="diagram"
+          src="images/diagram-12.svg"
+          alt="Diagram illustrating relationships and equivalences
+               among compactness, sequential compactness,
+               countable compactness and limit point compactness
+               under first countability, the Lindelöf property
+               and the T1 separation axiom."
+          loading="lazy"
+        >
+
+      </a>
+
+    </section>
+
 
   </main>
 
 </body>
+
 </html>
